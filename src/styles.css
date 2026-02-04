@@ -1,1 +1,308 @@
 /* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
+
+* {
+    direction: rtl;
+    font-family: "Tajawal", sans-serif;
+}
+p {
+    margin: 0;
+}
+
+:root {
+    --white-d4: #d4d4d4;
+    --white-a1: #a1a1a1;
+    --white-73: #737373;
+    --black10: rgb(10, 10, 10);
+    --black17: rgb(17, 17, 17);
+    --black22: rgb(22, 22, 22);
+    --black26: rgb(26, 26, 26);
+    --black36: rgb(36, 36, 36);
+}
+
+/***** COLORS *****/
+.text-white-a1 {
+    color: var(--white-a1);
+}
+.text-white-d4 {
+    color: var(--white-d4);
+}
+.text-white-73 {
+    color: var(--white-73);
+}
+
+
+
+.rounded12 {
+    border-radius: 12px;
+}
+
+/***** PADDING *****/
+.py-10 {
+    padding-block: 10px;
+}
+.p-12 {
+    padding: 12px;
+}
+.px-12 {
+    padding-inline: 12px;
+}
+.py-12 {
+    padding-block: 12px;
+}
+.px-20 {
+    padding-inline: 20px;
+}
+.px-32 {
+    padding-inline: 32px;
+}
+.p-40 {
+    padding: 40px;
+}
+.py-96 {
+    padding-block: 96px;
+}
+.py-80 {
+    padding-block: 80px;
+}
+.p-64 {
+    padding: 64px;
+}
+.py-64 {
+    padding-block: 64px;
+}
+
+/***** MARGIN *****/
+.mt80 {
+    margin-top: 80px;
+}
+.mt56 {
+    margin-top: 56px;
+}
+.mb32 {
+    margin-bottom: 32px;
+}
+.mb40 {
+    margin-bottom: 40px;
+}
+.mb20 {
+    margin-bottom: 20px;
+}
+.mb12 {
+    margin-bottom: 12px;
+}
+.mb64 {
+    margin-bottom: 64px;
+}
+.mx96 {
+    margin-inline: 96px;
+}
+.mx80 {
+    margin-inline: 80px;
+}
+
+
+.bg-black10 {
+    background-color: var(--black10);
+}
+.bg-black17 {
+    background-color: var(--black17);
+}
+.bg-black22 {
+    background-color: var(--black22);
+}
+.bg-black36 {
+    background-color: var(--black36);
+}
+.bg-black26 {
+    background-color: var(--black26);
+}
+
+
+/***** W & H *****/
+.wh6 {
+    width: 6px;
+    height: 6px;
+}
+.wh8 {
+    width: 8px;
+    height: 8px;
+}
+.wh12 {
+    width: 12px;
+    height: 12px;
+}
+.wh16 {
+    width: 16px;
+    height: 16px;
+}
+.wh40 {
+    width: 40px;
+    height: 40px;
+}
+.wh44 {
+    width: 44px;
+    height: 44px;
+}
+.wh48 {
+    width: 48px;
+    height: 48px;
+}
+.wh36 {
+    width: 36px;
+    height: 36px;
+}
+.wh32 {
+    width: 32px;
+    height: 32px;
+}
+.wh20 {
+    width: 20px;
+    height: 20px;
+}
+.wh24 {
+    width: 24px;
+    height: 24px;
+}
+.wh56 {
+    width: 56px;
+    height: 56px;
+}
+.wh112 {
+    width: 112px;
+    height: 112px;
+}
+.wh96 {
+    width: 96px;
+    height: 96px;
+}
+.wh64 {
+    width: 64px;
+    height: 64px;
+}
+
+
+/***** FONT SIZE & WEIGHT *****/
+.fs6 {
+    font-size: 6px;
+}
+.fs8 {
+    font-size: 8px;
+}
+.fs-12 {
+    font-size: 12px;
+}
+.fs-14 {
+    font-size: 14px;
+}
+.fs-18 {
+    font-size: 18px;
+}
+.fs-30 {
+    font-size: 30px;
+}
+.fs-36 {
+    font-size: 36px;
+}
+
+.fw-4 {
+    font-weight: 400;
+}
+.fw-5 {
+    font-weight: 500;
+}
+.fw-6 {
+    font-weight: 600;
+}
+
+.border38 {
+    border: 0.8px solid rgb(38, 38, 38);
+}
+.bordertop38 {
+    border-top: 0.8px solid rgb(38, 38, 38);
+}
+
+
+
+.container {
+    padding-inline: 32px;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+
+
+
+.hero {
+    background-color: #0a0a0a;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+.hero .container {
+    max-width: 72rem;
+}
+
+.head-pill {
+    background-color: rgba(249, 115, 22, 0.1);
+    border: 0.8px solid rgba(249, 115, 22, 0.3);
+    color: #f97316;
+}
+
+
+/************** DOTS ANIMATION  **************/
+.dots-bg {
+    background-color: #ff6900;
+}
+.slide-fwd-center {
+	animation: slide-fwd-center 1s cubic-bezier(0, 0, .2, 1) infinite;
+}
+@keyframes slide-fwd-center {
+  0% {
+    transform: scale(1);
+    opacity: 75;
+  }
+  100% {
+    transform: scale(200%);
+    opacity: 0;
+  }
+}
+.dots-animation .small {
+    animation: fade 2s infinite;
+}
+@keyframes fade {
+    0% {
+        opacity: 100%;
+    }
+    50% {
+        opacity: 50%;
+    }
+}
+/************** DOTS ANIMATION  **************/
+
+
+input:focus {
+    outline: none;
+}
+input:focus-visible {
+    border: 1px solid oklab(0.705 0.143615 0.157301 / 0.5);
+}
+
+
+
+::selection {
+    background-color: #F97316;
+    color: white;
+}
+
+::-webkit-scrollbar {
+    background-color: black;
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: rgb(50, 50, 50);
+    border-radius: 20px;
+}

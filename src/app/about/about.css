@@ -1,0 +1,118 @@
+.about-section .hero h1 {
+    font-size: 60px;
+    line-height: 60px;
+    font-weight: 700;
+}
+.about-section .hero h1 span {
+    background-image: linear-gradient(135deg, rgb(249, 115, 22), rgb(251, 191, 36));
+    background-clip: text;
+    color: transparent;
+}
+.about-section .hero .row > div {
+    padding-inline: 8px;
+}
+.about-section .hero .row > div .inner {
+    background-color: rgba(22, 22, 22, 0.8);
+}
+.summary i {
+    color: #ff6900;
+}
+.summarynumber {
+    background-image: linear-gradient(135deg, rgb(249, 115, 22), rgb(251, 191, 36));
+    background-clip: text;
+    color: transparent;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 700;
+}
+
+
+.our h2 {
+    font-size: 36px;
+    line-height: 40px;
+    font-weight: 700;
+    color: white;
+}
+.our h2 span {
+    display: inline-block;
+    width: 6px;
+    height: 32px;
+    background-image: linear-gradient(oklch(0.705 0.213 47.604) 0%, oklch(0.795 0.184 86.047) 100%);
+}
+.our .row > div .inner,
+.our .row > div h3 {
+    transition: 0.3s;
+}
+.our .row > div .inner:hover {
+    background-color: #2D2314;
+    border-color: oklab(0.705 0.143615 0.157301 / 0.3);
+}
+.our .row > div .inner:hover h3 {
+    color: #ff6900 !important;
+}
+
+
+
+.member-img img {
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgb(38, 38, 38) 0px 0px 0px 4px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px;
+    transition: 0.3s;
+}
+.member {
+    transition: 0.3s;
+}
+.member:hover {
+    border-color: oklab(0.705 0.143615 0.157301 / 0.3);
+}
+.member:hover img {
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    oklab(0.705 0.143615 0.157301 / 0.3) 0px 0px 0px 4px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px
+}
+.member .social> div {
+    transition: 0.2s;
+    cursor: pointer;
+}
+.twitter:hover {
+    background-color: #FF6900;
+    color: white;
+}
+.github:hover {
+    background-color: #404040;
+    color: white;
+}
+.linkedin:hover {
+    background-color: #155DFC;
+    color: white;
+}
+
+
+
+
+
+
+.contact {
+    background-image: linear-gradient(to right bottom, oklch(0.646 0.222 41.116) 0%, oklch(0.705 0.213 47.604) 50%, oklch(0.795 0.184 86.047) 100%);
+}
+.contact .container {
+    max-width: 56rem;
+}
+.browsbtn {
+    border: 1.8px solid oklab(0.999994 0.0000455678 0.0000200868 / 0.4);
+    transition: 0.3s;
+}
+.contactbtn {
+    transition: 0.3s;
+}
+.browsbtn:hover {
+    background-color: white;
+    color: black !important;
+}
+.contactbtn:hover {
+    transform: translateY(-3px);
+}

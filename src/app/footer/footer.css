@@ -1,0 +1,60 @@
+footer {
+    border-top: .8px solid rgb(38, 38, 38);
+}
+
+.logo {
+    background-color: #FC5A00;
+}
+
+.h3line {
+    width: 38px;
+    height: 2px;
+    background-image: linear-gradient(to right, oklch(0.705 0.213 47.604) 0%, oklch(0.795 0.184 86.047) 100%);
+    top: 50%;
+    transform: translateY(-50%);
+    right: -48px;
+}
+
+li {
+    transform: translateX(12px);
+    transition: 0.3s;
+}
+li i {
+    opacity: 0;
+    transition: 0.3s;
+}
+li:hover {
+    transform: translateX(0);
+}
+li a {
+    transition: 0.3s;
+}
+li:hover a {
+    color: #ff6900 !important;
+}
+li:hover i {
+    opacity: 1;
+}
+
+footer button {
+    background-image: linear-gradient(135deg, rgb(249, 115, 22), rgb(234, 88, 12));
+}
+
+
+.social> div {
+    transition: 0.3s;
+}
+.social> div:hover {
+    background-color: #FB5600;
+    scale: 115%;
+    color: white;
+}
+
+
+.bottom .left span {
+    transition: 0.3s;
+    cursor: pointer;
+}
+.bottom .left span:hover {
+    color: #f97200;
+}

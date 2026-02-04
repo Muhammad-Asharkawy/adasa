@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg p-0 fixed-top">
+    <div class="container">
+    <a class="navbar-brand d-flex gap-3 align-items-center" routerLink="/">
+        <div class="logo">
+            <img class="wh48" src="logo.png" alt="">
+        </div>
+        <div class="">
+            <div class="fs-5 fw-bold text-white">عدسة</div>
+            <p>عالم التصوير الفوتوغرافي</p>
+        </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-links p-2 m-auto rounded-pill">
+            <a class=" rounded-pill fs-14 d-inline-block text-decoration-none py-10 px-20 "
+            routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/">الرئيسية</a>
+            <a class=" rounded-pill fs-14 d-inline-block text-decoration-none py-10 px-20"
+            routerLinkActive="active-link" routerLink="/blog">المدونة</a>
+            <a class=" rounded-pill fs-14 d-inline-block text-decoration-none py-10 px-20"
+            routerLinkActive="active-link" routerLink="/about">من نحن</a>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+        <button class="search bg-transparent p-12 rounded-3">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a routerLink="/blog"
+           class="px-32 py-3 border-0 rounded-pill read fw-14 fw-6 text-white text-decoration-none">
+            ابدأ القراءة
+        </a>
+    </div>
+    </div>
+</nav>

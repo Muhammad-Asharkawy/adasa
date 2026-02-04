@@ -1,0 +1,330 @@
+<section class="home-section">
+  <div class="hero text-center">
+    <div class="inner position-relative end-50">
+      <div class="welcomeAdasa mb32 py-2 px-3 d-inline-flex rounded-pill justify-content-center align-items-center gap-2 head-pill">
+        <div class="dots-animation d-flex align-items-center gap-2">
+          <div class="small rounded-circle wh6 dots-bg"></div>
+          <div class="big position-relative wh8 rounded-circle d-flex justify-content-center align-items-center">
+            <div class="outer dots-bg position-absolute wh8 rounded-circle slide-fwd-center"></div>
+            <div class="inner dots-bg position-relative end-50 wh8 rounded-circle"></div>
+          </div>
+        </div>
+        <span class="text-white-d4 fs-14 fw-5"> مرحباً بك في عدسة </span>
+      </div>
+      <h1>اكتشف <span>فن</span> <br> التصوير الفوتوغرافي</h1>
+      <p class="hero-p fs-4 fw-4 mx-auto">انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في التصوير.</p>
+      <div class="hero-btns d-flex align-items-center gap-4 justify-content-center">
+        <a class="d-flex gap-2 align-items-center py-3 px-32 rounded-pill discover"
+        routerLink="/blog">
+            <span> استكشف المقالات</span>
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <a class="d-flex gap-2 align-items-center py-3 px-32 rounded-pill more"
+        routerLink="/about">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>اعرف المزيد</span>
+        </a>
+      </div>
+      <div class="hero-summary d-flex justify-content-center align-items-center gap-4">
+        <div class="p-3 rounded-5 border38">
+          <i class="fs-4 fa-solid fa-newspaper"></i>
+          <p class="fs-30 fw-bold">+50</p>
+          <span class="fs-14 fw-4">مقالة</span>
+        </div>
+        <div class="p-3 rounded-5 border38">
+          <i class="fs-4 fa-solid fa-users"></i>
+          <p class="fs-30 fw-bold">+10ألف</p>
+          <span class="fs-14 fw-4">قارئ</span>
+        </div>
+        <div class="p-3 rounded-5 border38">
+          <i class="fs-4 fa-solid fa-folder-open"></i>
+          <p class="fs-30 fw-bold">4</p>
+          <span class="fs-14 fw-4">تصنيفات</span>
+        </div>
+        <div class="p-3 rounded-5 border38">
+          <i class="fs-4 fa-solid fa-pen-nib"></i>
+          <p class="fs-30 fw-bold">6</p>
+          <span class="fs-14 fw-4">كاتب</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommended-articles bg-black10 px-32 py-96">
+    <div class="container">
+      <div class="head d-flex justify-content-between align-items-end mb-5">
+        <div class="right">
+          <div class="head-pill mb-3 py-2 px-3 d-inline-flex justify-content-center align-items-center gap-2 rounded-pill">
+            <div class="dots-animation d-flex align-items-center gap-2 ms-2">
+              <div class="small rounded-circle wh6 dots-bg"></div>
+              <div class="big position-relative wh8 rounded-circle d-flex justify-content-center align-items-center">
+                <div class="outer dots-bg position-absolute wh8 rounded-circle slide-fwd-center"></div>
+                <div class="inner dots-bg position-relative wh8 rounded-circle"></div>
+              </div>
+            </div>
+            <span class="fs-14 fw-5">مميز</span>
+          </div>
+          <h2 class="h2style">مقالات مختارة</h2>
+          <p class="pstyle">محتوى منتقى لبدء رحلة تعلمك</p>
+        </div>
+        <div class="left">
+          <a routerLink="/blog"
+          class="displayall fw-5 text-white text-decoration-none px-20 py-10 rounded-3">عرض الكل 
+            <i class="fa-solid fa-angle-left"></i>
+          </a>
+        </div>
+      </div>
+      <div class="body">
+        @for (post of data.posts; track $index) {
+          @if (post.featured) {
+            <div class="article-item rounded-5 overflow-hidden mb32 article-bg">
+              <a [routerLink]="['/blog/', post.slug]"
+                class="row text-decoration-none">
+                <div class="image col-md-6 overflow-hidden">
+                  <img [src]="post.image" class="object-fit-cover" alt="">
+                </div>
+                <div class="text d-flex flex-column p-40 col-md-6">
+                  <div class="head d-flex gap-3 align-items-center mb-3">
+                    <span class="head-pill py-1 px-12 rounded-pill fs-12 fw-6">{{post.category}}</span>
+                    <span class="fs-14 fw-4 read-time">
+                      <i class="fa-regular fa-clock"></i>
+                      {{post.readTime}}
+                    </span>
+                  </div>
+                  <h2 class="mb-3 h3style">{{post.title}}</h2>
+                  <p class="mb-4">تعلم كيفية التقاط صور مذهلة خلال الساعة الذهبية مع نصائح احترافية حول الإضاءة والتكوين.</p>
+                  <div class="tail d-flex justify-content-between align-items-center mt-auto">
+                    <div class="right d-flex align-items-center gap-3">
+                      <div class="avtar position-relative wh48">
+                        <img class="w-100 rounded-circle" [src]="post.author.avatar" alt="">
+                        <div class="statdot position-absolute rounded-circle wh16 text-white"></div>
+                      </div>
+                      <div class="">
+                        <div class="text-white fs-14 fw-6">{{post.author.name}}</div>
+                        <span class="fs-12 fw-4 date">{{post.date}}</span>
+                      </div>
+                    </div>
+                    <div class="left fs-14 fw-6">
+                      <span>اقرأ المقال
+                        <i class="fa-solid fa-arrow-left-long"></i>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="categories py-96 bg-black17">
+    <div class="container text-center">
+      <div class="head mb-5">
+        <div class="head-pill py-2 px-3 rounded-pill d-inline-flex">
+          <div class="dots-animation d-flex align-items-center gap-2 ms-2">
+            <div class="small rounded-circle wh6 dots-bg"></div>
+            <div class="big position-relative wh8 rounded-circle d-flex justify-content-center align-items-center">
+              <div class="outer dots-bg position-absolute wh8 rounded-circle slide-fwd-center"></div>
+              <div class="inner dots-bg position-relative wh8 rounded-circle"></div>
+            </div>
+          </div>
+          <span class="text-dwhite fs-14 fw-5">التصنيفات</span>
+        </div>
+        <h2 class="h2style">استكشف حسب الموضوع</h2>
+        <p class="mt-3 pstyle">اعثر على محتوى مصمم حسب اهتماماتك</p>
+      </div>
+      <div class="body d-flex justify-content-start gap-4 flex-wrap">
+        @for (category of data.categories; track $index) {  
+          <div class="category-item bg-black22 p-4 col-sm-6 rounded-4">
+            <a href=""
+              class="text-decoration-none d-flex justify-content-between align-items-center">
+              <div class="right text-end d-flex flex-column align-items-start">
+                <div class="category-icon d-flex justify-content-center align-items-center rounded-3 mb-3 wh48">
+                  <i class="fa-solid {{category.icon}} "></i>
+                </div>
+                <div class="category-caption">
+                  <h3 class="fs-18 fw-bold text-white">{{category.name}}</h3>
+                  <p class="fs-14">{{category.count}} مقالة</p>
+                </div>
+              </div>
+              <div class="left wh32 rounded-circle d-flex justify-content-center align-items-center">
+                <i class="fa-solid fa-angle-left"></i>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <section class="py-96 bg-black10 new-posts">
+    <div class="container">
+      <div class="head mb-5 d-flex justify-content-between align-items-end">
+        <div class="right">
+          <div class="head-pill rounded-pill py-2 px-3 mb-3 d-inline-flex gap-2">
+            <div class="dots-animation d-flex align-items-center gap-2 ms-2">
+              <div class="small rounded-circle wh6 dots-bg"></div>
+              <div class="big position-relative wh8 rounded-circle d-flex justify-content-center align-items-center">
+                <div class="outer dots-bg position-absolute wh8 rounded-circle slide-fwd-center"></div>
+                <div class="inner dots-bg position-relative wh8 rounded-circle"></div>
+              </div>
+            </div>
+            <span class="text-dwhite fs-14 fw-5">الأحدث</span>
+          </div>
+          <h2 class="h2style">أحدث المقالات</h2>
+          <p class="pstyle">محتوى جديد طازج من المطبعة</p>
+        </div>
+        <a class="left d-flex gap-2 align-items-center fw-6 text-decoration-none"
+          routerLink="/blog">
+          <span>عرض جميع المقالات</span>
+          <i class="fa-solid fa-arrow-left-long"></i>
+        </a>
+      </div>
+      <div class="body row">
+        <div class="col-md-6 col-lg-4">
+          <div class="post-item border38 p-0 rounded-4 overflow-hidden bg-black22 ">
+            <a class="text-decoration-none" routerLink="/blog/camera-settings-basics">
+              <div class="img position-relative overflow-hidden">
+                <img class="w-100 d-block" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&h=400&fit=crop" alt="">
+                <div class="shadowlayout position-absolute top-0 start-0 end-0 bottom-0"></div>
+              </div>
+              <div class="txt p-4">
+                <div class="head fs-14 fw-4 mb12">
+                  <span>7 دقائق للقراءة</span>
+                  <span>2026-01-08</span>
+                </div>
+                <h3 class="fs-5 fw-bold text-white mb12">أساسيات إعدادات الكاميرا: مثلث التعريض الضوئي</h3>
+                <p class="fs-14 fw-4 mb20">افهم العلاقة بين فتحة العدسة وسرعة الغالق وحساسية ISO للتحكم الكامل في صورك.</p>
+                <div class="pt-3 tail d-flex justify-content-between align-items-center">
+                  <div class="right d-flex gap-3">
+                    <div class="img">
+                      <img class="wh36 rounded-circle" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face" alt="">
+                    </div>
+                    <div class="name">
+                      <p class="fs-14 fw-5 text-white">داود خالد</p>
+                      <p class="fs-12 fw-4 job">مدرب تصوير</p>
+                    </div>
+                  </div>
+                  <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                    <i class="fa-solid fa-angle-left"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="post-item border38 p-0 rounded-4 overflow-hidden bg-black22 ">
+            <a class="text-decoration-none" routerLink="/blog/photo-composition-rules">
+              <div class="img position-relative overflow-hidden">
+                <img class="w-100 d-block" src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&h=400&fit=crop" alt="">
+                <div class="shadowlayout position-absolute top-0 start-0 end-0 bottom-0"></div>
+              </div>
+              <div class="txt p-4">
+                <div class="head fs-14 fw-4 mb12">
+                  <span>7 دقائق للقراءة</span>
+                  <span>2026-01-08</span>
+                </div>
+                <h3 class="fs-5 fw-bold text-white mb12">أساسيات إعدادات الكاميرا: مثلث التعريض الضوئي</h3>
+                <p class="fs-14 fw-4 mb20">افهم العلاقة بين فتحة العدسة وسرعة الغالق وحساسية ISO للتحكم الكامل في صورك.</p>
+                <div class="pt-3 tail d-flex justify-content-between align-items-center">
+                  <div class="right d-flex gap-3">
+                    <div class="img">
+                      <img class="wh36 rounded-circle" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face" alt="">
+                    </div>
+                    <div class="name">
+                      <p class="fs-14 fw-5 text-white">داود خالد</p>
+                      <p class="fs-12 fw-4 job">مدرب تصوير</p>
+                    </div>
+                  </div>
+                  <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                    <i class="fa-solid fa-angle-left"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="post-item border38 p-0 rounded-4 overflow-hidden bg-black22 ">
+            <a class="text-decoration-none" routerLink="/blog/mobile-photography-tips">
+              <div class="img position-relative overflow-hidden">
+                <img class="w-100 d-block" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=400&fit=crop" alt="">
+                <div class="shadowlayout position-absolute top-0 start-0 end-0 bottom-0"></div>
+              </div>
+              <div class="txt p-4">
+                <div class="head fs-14 fw-4 mb12">
+                  <span>7 دقائق للقراءة</span>
+                  <span>2026-01-08</span>
+                </div>
+                <h3 class="fs-5 fw-bold text-white mb12">أساسيات إعدادات الكاميرا: مثلث التعريض الضوئي</h3>
+                <p class="fs-14 fw-4 mb20">افهم العلاقة بين فتحة العدسة وسرعة الغالق وحساسية ISO للتحكم الكامل في صورك.</p>
+                <div class="pt-3 tail d-flex justify-content-between align-items-center">
+                  <div class="right d-flex gap-3">
+                    <div class="img">
+                      <img class="wh36 rounded-circle" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&h=100&fit=crop&crop=face" alt="">
+                    </div>
+                    <div class="name">
+                      <p class="fs-14 fw-5 text-white">داود خالد</p>
+                      <p class="fs-12 fw-4 job">مدرب تصوير</p>
+                    </div>
+                  </div>
+                  <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                    <i class="fa-solid fa-angle-left"></i>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="subscribe py-96 bg-black10">
+    <div class="container px-32">
+      <div class="content text-center p-64 bg-black22 border38 rounded-4">
+        <div class="icon wh64 rounded-4 mx-auto mb-4 text-white d-flex justify-content-center align-items-center">
+          <i class="fa-regular fa-envelope" style="font-size: 32px;"></i>
+        </div>
+        <h2>اشترك في <span>نشرتنا الإخبارية</span></h2>
+        <p class="fs-18 fw-4 text-white-a1 mb32">
+          احصل على نصائح التصوير الحصرية ودروس جديدة مباشرة في بريدك الإلكتروني
+        </p>
+        <form class="mb-4 d-flex flex-column gap-3 justify-content-center align-items-center mx-auto">
+          <input type="email" placeholder="أدخل بريدك الإلكتروني"
+            class="py-3 px-20 rounded12 bg-black10 border38">
+          <button class="py-3 px-20 rounded12 fw-6 text-white border-0">اشترك الآن</button>
+        </form>
+        <div class="under-form d-flex flex-column gap-4 justify-content-center align-items-center">
+          <div class="right w-auto d-inline-flex justify-content-center align-items-center gap-4">
+            <div class="d-flex align-items-center gap-3">
+              <div class="imgs">
+                <img [src]="data.posts[0].author.avatar"
+                class="wh32 rounded-circle imgt">
+                <img [src]="data.posts[1].author.avatar"
+                class="wh32 rounded-circle position-relative">
+                <img [src]="data.posts[2].author.avatar"
+                class="wh32 rounded-circle">
+              </div>
+              <p class="fs-14 fw-4 text-white-73">
+                انضم لـ <span class="text-white">+10,000</span> مصور
+              </p>
+            </div>
+            <p class="opacity-0">*</p>
+            <p class="fs-14 fw-4 text-white-73">بدون إزعاج</p>
+          </div>
+            <p class="opacity-0">*</p>
+          <div class="left">
+            <p class="fs-14 fw-4 text-white-73">
+              إلغاء الاشتراك في أي وقت
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</section>

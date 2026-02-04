@@ -1,0 +1,671 @@
+<section class="mt80">
+  <div class="hero text-center py-80 px-32">
+    <div class="head-pill d-inline-flex gap-2 rounded-pill py-2 px-3 fs-14 fw-5 mb-4">
+      <div class="dots-animation d-flex align-items-center">
+        <div class="small rounded-circle wh6 dots-bg"></div>
+      </div>
+      <span>
+        <i class="fa-regular fa-newspaper"></i>
+      </span>
+      <span>مدونتنا</span>
+    </div>
+    <h1 class="mb-4 text-white">استكشف <span class="">مقالاتنا</span></h1>
+    <p class="fs-5 fw-4 text-white-a1">اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث</p>
+  </div>
+
+  <div class="bg-black10">
+    <div class="blog-search px-32">
+      <div class="container">
+        <div class="py-3 d-flex justify-content-between">
+          <div class="right position-relative">
+            <input
+              type="search"
+              placeholder="ابحث في المقالات..."
+              class="py-12 px-20 bg-black22 rounded-4"
+            />
+            <i class="fa-solid fa-magnifying-glass position-absolute text-white-73"></i>
+          </div>
+          <div class="left d-flex align-items-center gap-2">
+            <!-- <button
+              class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 active-category-btn"
+            >
+              جميع المقالات
+            </button>
+            @for (c of data.categories; track $index) {
+              <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22">
+                {{ c.name }}
+              </button>
+            } -->
+
+            <ul class="nav nav-tabs d-flex align-items-center gap-2 border-0" id="myTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="category-btn active py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="all-tab" data-bs-toggle="tab" data-bs-target="#all-tab-pane"
+                  type="button" role="tab" aria-controls="all-tab-pane" aria-selected="true">جميع المقالات</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="light-tab" data-bs-toggle="tab" data-bs-target="#light-tab-pane"
+                  type="button" role="tab" aria-controls="light-tab-pane" aria-selected="false">إضاءة</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="portrait-tab" data-bs-toggle="tab" data-bs-target="#portrait-tab-pane"
+                  type="button" role="tab" aria-controls="portrait-tab-pane" aria-selected="false">بورتريه</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="natural-tab" data-bs-toggle="tab" data-bs-target="#natural-tab-pane"
+                  type="button" role="tab" aria-controls="natural-tab-pane" aria-selected="false">مناظر طبيعية</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="tech-tab" data-bs-toggle="tab" data-bs-target="#tech-tab-pane"
+                  type="button" role="tab" aria-controls="tech-tab-pane" aria-selected="false">تقنيات</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="category-btn py-2 px-3 rounded12 fs-14 fw-5 bg-black22 text-white-a1 border38"
+                  id="tools-tab" data-bs-toggle="tab" data-bs-target="#tools-tab-pane"
+                  type="button" role="tab" aria-controls="tools-tab-pane" aria-selected="false">معدات</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="posts-container">
+      <div class="px-32 py-5 container">
+        <div class="head mb32 d-flex justify-content-between align-items-center">
+          <div class="count text-white-a1">
+            عرض <span class="text-white">{{ data.posts.length }}</span> مقالات
+          </div>
+          <div class="display-type bg-black22 p-1 rounded12 d-flex align-items-center">
+            <button title="شبكة" (click)="displayType($event)" #shabaka
+              class="bg-transparent rounded-3 wh36 d-flex justify-content-center align-items-center border-0 p-2 active">
+              <i class="fa-solid fa-border-all"></i>
+            </button>
+            <button title="قائمة" (click)="displayType($event)" #kaema
+              class="bg-transparent rounded-3 wh36 d-flex justify-content-center align-items-center border-0 p-2">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+        <div class="body" #postsContainer >
+          <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="all-tab-pane" role="tabpanel" aria-labelledby="all-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    <div class="col-sm-6 col-md-4">
+                      <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                        <div class="post overflow-hidden rounded-4 bg-black22">
+                          <div class="post-img position-relative">
+                            <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            <div class="shadowlayout position-absolute top-0 start-0 end-0 bottom-0"></div>
+                          </div>
+                          <div class="post-text p-4">
+                            <div class="head text-white-73 mb12">
+                              <span>{{post.readTime}}</span>
+                              <span>{{post.date}}</span>
+                            </div>
+                            <h3 class="text-white mb12">{{post.title}}</h3>
+                            <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                            <div class="tail pt-3 d-flex justify-content-between">
+                              <div class="right d-flex gap-3 align-items-center">
+                                <div class="av rounded-circle overflow-hidden">
+                                  <img [src]="post.author.avatar" class="wh36" alt="">
+                                </div>
+                                <div class="name">
+                                  <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                  <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                </div>
+                              </div>
+                              <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                <i class="fa-solid fa-angle-left"></i>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    <div class="">
+                      <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                        <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                          <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                            <img [src]="post.image" class="w-100" alt="">
+                          </div>
+                          <div class="post-text p-4 w-100">
+                            <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                              <div class="head-pill py-1 
+                              px-3 rounded-pill text-white fs-12 fw-6">
+                              {{post.category}}</div>
+                              <span>{{post.readTime}}</span>
+                              <span>{{post.date}}</span>
+                            </div>
+                            <h3 class="text-white mb12">{{post.title}}</h3>
+                            <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                            <div class="tail d-flex justify-content-between">
+                              <div class="right d-flex gap-3 align-items-center">
+                                <div class="av rounded-circle overflow-hidden">
+                                  <img [src]="post.author.avatar" class="wh36" alt="">
+                                </div>
+                                <div class="name">
+                                  <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                  <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                </div>
+                              </div>
+                              <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                <span class="ms-2">اقرأ المقال</span>
+                                <i class="fa-solid fa-arrow-left-long"></i>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+            <div class="tab-pane fade" id="light-tab-pane" role="tabpanel" aria-labelledby="light-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'إضاءة') {
+                      <div class="col-sm-6 col-md-4">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img position-relative">
+                              <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4">
+                              <div class="head text-white-73 mb12">
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail pt-3 d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'إضاءة') {
+                      <div class="">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4 w-100">
+                              <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                                <div class="head-pill py-1 
+                                px-3 rounded-pill text-white fs-12 fw-6">
+                                {{post.category}}</div>
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+            <div class="tab-pane fade" id="portrait-tab-pane" role="tabpanel" aria-labelledby="portrait-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'بورتريه') {
+                      <div class="col-sm-6 col-md-4">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img position-relative">
+                              <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4">
+                              <div class="head text-white-73 mb12">
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail pt-3 d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'بورتريه') {
+                      <div class="">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4 w-100">
+                              <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                                <div class="head-pill py-1 
+                                px-3 rounded-pill text-white fs-12 fw-6">
+                                {{post.category}}</div>
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+            <div class="tab-pane fade" id="natural-tab-pane" role="tabpanel" aria-labelledby="natural-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'مناظر طبيعية') {
+                      <div class="col-sm-6 col-md-4">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img position-relative">
+                              <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4">
+                              <div class="head text-white-73 mb12">
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail pt-3 d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'مناظر طبيعية') {
+                      <div class="">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4 w-100">
+                              <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                                <div class="head-pill py-1 
+                                px-3 rounded-pill text-white fs-12 fw-6">
+                                {{post.category}}</div>
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tech-tab-pane" role="tabpanel" aria-labelledby="tech-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'تقنيات') {
+                      <div class="col-sm-6 col-md-4">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img position-relative">
+                              <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4">
+                              <div class="head text-white-73 mb12">
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail pt-3 d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'تقنيات') {
+                      <div class="">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4 w-100">
+                              <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                                <div class="head-pill py-1 
+                                px-3 rounded-pill text-white fs-12 fw-6">
+                                {{post.category}}</div>
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tools-tab-pane" role="tabpanel" aria-labelledby="tools-tab" tabindex="0">
+              <div class="row row-gap-4">
+                @if (Type == 'شبكة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'معدات') {
+                      <div class="col-sm-6 col-md-4">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img position-relative">
+                              <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4">
+                              <div class="head text-white-73 mb12">
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail pt-3 d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                                  <i class="fa-solid fa-angle-left"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+                @else if (Type == 'قائمة') {
+                  @for (post of data.posts; track $index) {
+                    @if(post.category == 'معدات') {
+                      <div class="">
+                        <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none post-item">
+                          <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                            <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                              <img [src]="post.image" class="w-100" alt="">
+                            </div>
+                            <div class="post-text p-4 w-100">
+                              <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                                <div class="head-pill py-1 
+                                px-3 rounded-pill text-white fs-12 fw-6">
+                                {{post.category}}</div>
+                                <span>{{post.readTime}}</span>
+                                <span>{{post.date}}</span>
+                              </div>
+                              <h3 class="text-white mb12">{{post.title}}</h3>
+                              <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                              <div class="tail d-flex justify-content-between">
+                                <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                    <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                    <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                    <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                                </div>
+                                <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </a>
+                      </div>
+                    }
+                  }
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- @if (Type == 'شبكة') {
+            @for (post of data.posts; track $index) {
+              <div class="col-sm-6 col-md-4">
+                <a [routerLink]="['/blog/', post.slug]" class="text-decoration-none">
+                  <div class="post overflow-hidden rounded-4 bg-black22">
+                    <div class="post-img position-relative">
+                      <div class="label position-absolute py-1 px-3 rounded-pill text-white fs-12 fw-6">{{post.category}}</div>
+                      <img [src]="post.image" class="w-100" alt="">
+                    </div>
+                    <div class="post-text p-4">
+                      <div class="head text-white-73 mb12">
+                        <span>{{post.readTime}}</span>
+                        <span>{{post.date}}</span>
+                      </div>
+                      <h3 class="text-white mb12">{{post.title}}</h3>
+                      <p class="mb20 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                      <div class="tail pt-3 d-flex justify-content-between">
+                        <div class="right d-flex gap-3 align-items-center">
+                          <div class="av rounded-circle overflow-hidden">
+                            <img [src]="post.author.avatar" class="wh36" alt="">
+                          </div>
+                          <div class="name">
+                            <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                            <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                          </div>
+                        </div>
+                        <div class="left d-flex justify-content-center align-items-center rounded-circle wh32">
+                          <i class="fa-solid fa-angle-left"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            }
+          }
+          @else if (Type == 'قائمة') {
+            @for (post of data.posts; track $index) {
+              <div class="">
+                  <div class="post-grid d-flex overflow-hidden rounded-4 bg-black22">
+                      <div class="post-img overflow-hidden position-relative  flex-shrink-0">
+                          <img [src]="post.image" class="w-100" alt="">
+                      </div>
+                      <div class="post-text p-4 w-100">
+                          <div class="head d-flex align-items-center gap-2 text-white-73 mb12">
+                              <div class="head-pill py-1 
+                              px-3 rounded-pill text-white fs-12 fw-6">
+                              {{post.category}}</div>
+                              <span>{{post.readTime}}</span>
+                              <span>{{post.date}}</span>
+                          </div>
+                          <h3 class="text-white mb12">{{post.title}}</h3>
+                          <p class="mb-3 text-white-a1 fs-14 fw-4">{{post.excerpt}}</p>
+                          <div class="tail d-flex justify-content-between">
+                              <div class="right d-flex gap-3 align-items-center">
+                                  <div class="av rounded-circle overflow-hidden">
+                                      <img [src]="post.author.avatar" class="wh36" alt="">
+                                  </div>
+                                  <div class="name">
+                                      <p class="fs-14 fw-5 text-white">{{post.author.name}}</p>
+                                      <p class="fs-12 fw-4 text-white-73">{{post.author.role}}</p>
+                                  </div>
+                              </div>
+                              <div class="left d-flex justify-content-center align-items-center rounded-circle">
+                                  <span class="ms-2">اقرأ المقال</span>
+                                  <i class="fa-solid fa-arrow-left-long"></i>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            }
+          } -->
+        </div>
+        </div>
+      </div>
+    </div>
+</section>

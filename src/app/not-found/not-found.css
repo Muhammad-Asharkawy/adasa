@@ -1,0 +1,48 @@
+
+
+.h404 {
+    font-size: 180px;
+    line-height: 180px;
+    font-weight: 900;
+    background-image: linear-gradient(to right, oklch(0.705 0.213 47.604) 0%, oklch(0.795 0.184 86.047) 50%, oklch(0.705 0.213 47.604) 100%);
+    color: transparent;
+    background-clip: text;
+}
+.content {
+    max-width: 32rem;
+}
+.face {
+    background-image: linear-gradient(to right bottom, oklab(0.705 0.143615 0.157301 / 0.2) 0%, oklab(0.795 0.0126846 0.183562 / 0.2) 100%);
+    border: .8px solid oklab(0.705 0.143615 0.157301 / 0.3);
+    color: oklch(0.705 0.213 47.604);
+}
+
+.bottomdot {
+    animation: fade 2s infinite;
+}
+@keyframes fade {
+    0% {
+        opacity: 100%;
+    }
+    50% {
+        opacity: 50%;
+    }
+}
+
+.topdot {
+    rotate: 12deg;
+    animation: b 2s ease infinite normal;
+}
+@keyframes b {
+    0%, 100%{
+        transform: translateY(0%);
+    }
+    50% {
+        transform: translateY(25%);
+    }
+}
+
+
+.homebtn {
+    background-image: linear-gradient(135deg, rgb(249, 115, 22), rgb(234, 88, 12));
+}

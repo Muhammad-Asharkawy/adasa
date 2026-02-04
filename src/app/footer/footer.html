@@ -1,0 +1,94 @@
+<footer class="bg-black10">
+    <div class="container px-32">
+        <div class="top py-64 row">
+            <div class="col-md-6 col-lg-3 ">
+                <div class="">
+                    <a routerLink=""
+                    class="mb-4 text-white text-decoration-none fs-5 fw-bold d-flex align-items-center gap-3">
+                        <div class="logo wh44 rounded12 d-flex justify-content-center align-items-center">ع</div>
+                        <span class="">عدسة</span>
+                    </a>
+                    <p class="mb-4 text-white-73 fs-14 fw-4">
+                        مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم.
+                    </p>
+                    <div class="social d-flex align-items-center gap-2">
+                        <div class="x pointer wh40 bg-black22 rounded12 border38 d-flex justify-content-center align-items-center text-white-73">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </div>
+                        <div class="github pointer wh40 bg-black22 rounded12 border38 d-flex justify-content-center align-items-center text-white-73">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div class="linkedin pointer wh40 bg-black22 rounded12 border38 d-flex justify-content-center align-items-center text-white-73">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </div>
+                        <div class="youtube pointer wh40 bg-black22 rounded12 border38 d-flex justify-content-center align-items-center text-white-73">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 ">
+                <div class="">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <div class="h3line"></div>
+                        <h3 class="position-relative fw-bold text-white fs-6">استكشف</h3>
+                    </div>
+                    <ul class="list-unstyled p-0">
+                        <li><a class="text-white-73 d-flex align-items-center gap-2 mb-3 fs-14 text-decoration-none" routerLink="/">
+                            <i class="fa-solid fa-angle-left"></i>الرئيسية
+                        </a></li>
+                        <li><a class="text-white-73 d-flex align-items-center gap-2 mb-3 fs-14 text-decoration-none" routerLink="/blog">
+                            <i class="fa-solid fa-angle-left"></i>المدونة
+                        </a></li>
+                        <li><a class="text-white-73 d-flex align-items-center gap-2 fs-14 text-decoration-none" routerLink="/about">
+                           <i class="fa-solid fa-angle-left"></i>من نحن
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 ">
+                <div class="">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <div class="h3line"></div>
+                        <h3 class="position-relative fw-bold text-white fs-6">التصنيفات</h3>
+                    </div>
+                    <ul class="list-unstyled p-0">
+                        @for (category of data.categories; track $index) {
+                            <li><a class="text-white-73 d-flex align-items-center gap-2 mb-3 fs-14 text-decoration-none" routerLink="/">
+                                <i class="fa-solid fa-angle-left"></i>{{category.name}}
+                            </a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 ">
+                <div class="">
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <div class="h3line"></div>
+                        <h3 class="position-relative fw-bold text-white fs-6">ابقى على اطلاع</h3>
+                    </div>
+                    <p class="fs-14 fw-4 text-white-73 mb-3">
+                        اشترك للحصول على أحدث المقالات والتحديثات.
+                    </p>
+                    <form>
+                        <input type="email" placeholder="أدخل بريدك الإلكتروني"
+                            class="py-12 px-3 fs-14 mb12 bg-black22 rounded12 border38 w-100">
+                        <button class="w-100 fs-14 fw-6 text-white py-3 px-32 rounded-pill">اشترك</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="bottom d-flex justify-content-between align-items-center py-4 px-32 bordertop38 fs-14" style="color: #525252;">
+            <div class="right">
+                <span>
+                    © 2026 عدسة. صنع بكل <i class="fa-solid fa-heart" style="color: #FF6900;"></i> جميع الحقوق محفوظة.
+                </span>
+            </div>
+            <div class="left d-flex align-items-center gap-3">
+                <span>سياسة الخصوصية</span>
+                <span>شروط الخدمة</span>
+            </div>
+        </div>
+    </div>
+        
+</footer>

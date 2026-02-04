@@ -1,0 +1,48 @@
+.navbar {
+    background-color: #161616;
+    /* background-color: red; */
+    backdrop-filter: blur(24px);
+    height: 80px;
+}
+.navbar-brand p {
+    color: #ff8904cc;
+    font-size: 12px;
+    font-weight: 400;
+}
+.navbar-brand .logo{
+    transition: 0.2s;
+}
+.navbar-brand:hover .logo {
+    scale: 105%;
+}
+.read {
+    background-image: linear-gradient(135deg, rgb(249, 115, 22), rgb(234, 88, 12));
+    line-height: 20px;
+    transition: 0.2s;
+}
+.read:hover {
+    transform: translateY(-2px);
+}
+.search {
+    color: #737373;
+    border: .8px solid transparent;
+    transition: 0.2s;
+}
+.search:hover {
+    color: #ff6900;
+    border: .8px solid #262626;
+}
+.navbar-links {
+    border: 0.8px solid #262626;
+}
+.navbar-links a {
+    color: #a1a1a1;
+    transition: 0.2s;
+}
+.navbar-links a:hover {
+    color: white;
+}
+.active-link {
+    background-image: linear-gradient(to right, oklch(0.705 0.213 47.604) 0%, oklch(0.646 0.222 41.116) 100%);
+    color: white !important;
+}

@@ -1,0 +1,128 @@
+.post-img {
+    height: 60vh;
+}
+.layout {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to top, rgb(10, 10, 10) 0%, oklab(0.144788 7.45058e-9 7.45058e-9 / 0.5) 50%, rgba(0, 0, 0, 0) 100%)
+}
+.post-img img {
+    z-index: -1;
+    inset: 0;
+}
+.bar {
+    background-color: oklab(0 0 0 / 0.3);
+    backdrop-filter: blur(12px);
+    top: 32px;
+    right: 32px;
+}
+.content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 64rem;
+}
+.category {
+    background-color: oklch(0.705 0.213 47.604);
+}
+.post-hero h1 {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 75px;
+}
+.auther {
+    background-color: oklab(0.999994 0.0000455678 0.0000200868 / 0.05);
+    border: 1.6px solid oklab(0.999994 0.0000455678 0.0000200868 / 0.1);
+    backdrop-filter: blur(12px);
+}
+.auther img {
+    box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    oklab(0.705 0.143615 0.157301 / 0.5) 0px 0px 0px 2px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px
+}
+
+
+
+
+
+.details .container {
+    max-width: 80rem;
+}
+.details .inner {
+    gap: 48px;
+}
+.inner .right {
+    width: calc(((100% - 48px) / 4) * 3);
+}
+.inner .left {
+    width: calc(((100% - 48px) / 4) * 1);
+}
+.excerpt {
+    font-style: italic;
+}
+
+
+.details .left .inner {
+    top: 96px;
+}
+.details .left .date-time {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.miss .icon {
+    background-color: oklab(0.705 0.143615 0.157301 / 0.2);
+}
+.miss .more-btn {
+    background-color: #ff6900;
+}
+
+
+.inner-content a {
+    transition: 0.3s;
+}
+.inner-content a:hover {
+    background-color: oklab(0.705 0.143615 0.157301 / 0.05);
+}
+.inner-content a .number,
+.inner-content a .text {
+    transition: 0.3s;
+}
+.inner-content a:hover .number,
+.inner-content a:hover .text {
+    color: #ff6900;
+}
+.inner-content a:hover .number {
+    background-color: oklab(0.705 0.143615 0.157301 / 0.1);
+}
+
+.tag {
+    transition: 0.2s;
+}
+.tag:hover {
+    border-color: oklab(0.705 0.143615 0.157301 / 0.5);
+    color: oklch(0.705 0.213 47.604);
+}
+
+.social-brands {
+    transition: 0.3s;
+}
+.social-brands:hover {
+    color: white;
+}
+.social-brands.x:hover {
+    background-color: #1da1f2;
+}
+.social-brands.linkedin:hover {
+    background-color: #0077b5;
+}
+.social-brands.whatsapp:hover {
+    background-color: #25d366;
+}
+.social-brands.link:hover {
+    background-color: #ff6900;
+}

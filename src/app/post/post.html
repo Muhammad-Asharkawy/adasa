@@ -1,0 +1,209 @@
+<section class="post-section mt80">
+    <div class="post-hero position-relative">
+        <div class="layout"></div>
+        <div class="post-img position-relative">
+            <img [src]="post!.image" class="w-100 position-absolute" alt="">
+            <div class="bar position-absolute py-2 px-3 rounded-pill d-inline-flex align-items-center fs-14 fw-5 gap-2">
+                <a routerLink="/" class="text-white-d4 text-decoration-none">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <i class="fa-solid fa-angle-left" style="color: #ffffff4d;"></i>
+                <a routerLink="/blog" class="text-white-d4 text-decoration-none">
+                    المدونة
+                </a>
+                <i class="fa-solid fa-angle-left" style="color: #ffffff4d;"></i>
+                <a routerLink="/" class="text-decoration-none" style="color: #ff8904;">
+                    إضاءة
+                </a>
+            </div>
+            <div class="content mx-auto p-5">
+                <div class="head d-flex align-items-center gap-3 mb-4">
+                    <div class="rounded-pill category text-white fs-14 fw-bold py-2 px-3">
+                        {{post!.category}}
+                    </div>
+                    <div class="date text-white-d4 fs-14">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{post!.date}}
+                    </div>
+                    <div class="time  text-white-d4 fs-14">
+                        <i class="fa-regular fa-clock"></i>
+                        {{post!.readTime}}
+                    </div>
+                </div>
+                <h1 class="text-white mb-4">
+                    {{post!.title}}
+                </h1>
+                <div class="auther rounded-4 d-inline-flex align-items-center gap-3 p-3">
+                    <div class="av">
+                        <img [src]="post!.author.avatar" class="wh56 rounded-circle" alt="">
+                    </div>
+                    <div class="name">
+                        <p class="fw-bold text-white">{{post!.author.name}}</p>
+                        <p class="fs-14 text-white-d4">{{post!.author.role}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="details bg-black10">
+        <div class="container mx-auto px-32 py-5">
+            <div class="inner d-flex">
+                <div class="right">
+                    <div>
+                        <div class="excerpt mb40 p-4 rounded-4 head-pill text-white fs-18">
+                            "{{post!.excerpt}}"
+                        </div>
+                        <div class="post-details-container">
+                            @for (item of finalPostDetails; track $index) {
+                                @if (item.text.includes('##')) {
+                                    <h2 [id]="'section-'+ item.id" class="mt56 mb-4 fw-bold text-white d-flex align-items-center gap-3">
+                                        <span class="head-pill rounded12 wh40">
+                                            <i class="fa-solid fa-camera"></i>
+                                        </span>
+                                        {{item.text.replace('##', '')}}
+                                    </h2>
+                                }
+                                @else {
+                                    <p class="fs-18 fw-4 text-white-d4 mb-4">
+                                        {{item.text}}
+                                    </p>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="tags mt56 p-4 border38 bg-black17 rounded-4">
+                        <div class="top d-flex align-items-center gap-3 mb-3">
+                            <div class="icon head-pill wh40 d-flex justify-content-center align-items-center rounded12">
+                                <i class="fa-solid fa-tags"></i>
+                            </div>
+                            <h3 class="text-white fs-6 fw-bold m-0">
+                                الوسوم
+                            </h3>
+                        </div>
+                        <div class="bottom d-flex align-items-center gap-2">
+                            @for (tag of post?.tags; track $index) {
+                                <div class="tag pointer rounded-pill py-2 px-3 bg-black26 border38 text-white-a1 fs-14 fw-4">
+                                    #{{tag}}
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="share d-flex align-items-center justify-content-between mt-4 p-4 border38 bg-black17 rounded-4">
+                        <div class="right d-flex align-items-center gap-3">
+                            <div class="icon head-pill wh40 d-flex justify-content-center align-items-center rounded12">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </div>
+                            <h3 class="text-white fs-6 fw-bold m-0">
+                                شارك العمل
+                            </h3>
+                        </div>
+                        <div class="left d-flex align-items-center gap-2">
+                            <div class="bg-black26 social-brands pointer x border38 rounded12 text-white-a1 wh44 d-flex justify-content-center align-items-center">
+                                <i class="fa-brands fa-x-twitter"></i>
+                            </div>
+                            <div class="bg-black26 social-brands pointer linkedin border38 rounded12 text-white-a1 wh44 d-flex justify-content-center align-items-center">
+                                <i class="fa-brands fa-linkedin"></i>
+                            </div>
+                            <div class="bg-black26 social-brands pointer whatsapp border38 rounded12 text-white-a1 wh44 d-flex justify-content-center align-items-center">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="bg-black26 social-brands pointer link border38 rounded12 text-white-a1 wh44 d-flex justify-content-center align-items-center">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="left text-white">
+                    <div class="inner position-sticky">
+                        <div class="post-content-list p-4 border38 bg-black17 rounded-4 mb-4">
+                            <div class="head mb20 d-flex align-items-center gap-3">
+                                <div class="icon head-pill rounded12 wh40 d-flex justify-content-center align-items-center">
+                                    <i class="fa-solid fa-list"></i>
+                                </div>
+                                <h3 class="fs-6 fw-bold text-white m-0">
+                                    محتوى المقال
+                                </h3>
+                            </div>
+                            <div class="inner-content">
+                                @for (item of finalPostDetails; track $index) {
+                                    @if (item.text.includes('##')) {
+                                        <a [routerLink]="['/blog', slug]" [fragment]="'section-'+item.id"
+                                            class="p-12 pointer rounded12 text-decoration-none d-flex align-items-center gap-2 mb-2">
+                                            <div class="number bg-black26 text-white-73 wh24 rounded-2 d-flex justify-content-center align-items-center">
+                                                {{item.id! + 1}}
+                                            </div>
+                                            <div class="text text-white-a1 fs-14 fw-4">
+                                                {{item.text.replace('##', '')}}
+                                            </div>
+                                        </a>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <div class="date-time p-4 mb-4 bg-black17 border38 rounded-4">
+                            <div class="time bg-black10 p-3 rounded12 d-flex flex-column align-items-center text-center">
+                                <i class="fa-regular fa-clock mb-2 fs-5" style="color: #ff6900;"></i>
+                                <p class="fs-6 fw-bold text-white">
+                                    {{post?.readTime}}
+                                </p>
+                                <p class="text-white-73 fs-12 fw-4">
+                                    وقت القراءة
+                                </p>
+                            </div>
+                            <div class="date bg-black10 p-3 rounded12 d-flex flex-column align-items-center">
+                                <i class="fa-regular fa-calendar mb-2 fs-5" style="color: #ff6900;"></i>
+                                <p class="fs-6 fw-bold text-white">
+                                    {{post?.date}}
+                                </p>
+                                <p class="text-white-73 fs-12 fw-4">
+                                    تاريخ النشر
+                                </p>
+                            </div>
+                        </div>
+                        <div class="miss head-pill rounded-4 p-4 text-center">
+                            <div class="icon wh56 rounded-4 mx-auto mb-3 d-flex justify-content-center align-items-center">
+                                <i class="fa-solid fa-envelope fs-5"></i>
+                            </div>
+                            <h3 class="fs-6 text-white fw-bold mb-2">
+                                لا تفوت جديدنا
+                            </h3>
+                            <p class="text-white-a1 mb-3 fs-14 fw-4">
+                                اشترك للحصول على أحدث المقالات
+                            </p>
+                            <a routerLink="/blog" class="more-btn py-12 rounded12 w-100 d-block text-decoration-none text-white fw-bold">
+                                تصفح المزيد
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="suggested-posts mt80 pt-5 bordertop38">
+                <div class="head d-flex justify-content-between align-items-center mb40">
+                    <div class="right d-flex align-items-center gap-3">
+                        <div class="icon head-pill wh48 rounded-4 d-flex justify-content-center align-items-center">
+                            <i class="fa-solid fa-images fs-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="fs-4 fw-bold text-white m-0">مقالات قد تعجبك</h2>
+                            <p class="fs-14 text-white-73 fw-4">
+                                استكشف المزيد من المحتوى المميز
+                            </p>
+                        </div>
+                    </div>
+                    <div class="left">
+                        <a routerLink="/blog" class="text-decoration-none d-flex align-items-center gap-2"
+                            style="color: #ff6900;">
+                            عرض الكل<i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="body row">
+                    <div class="col-sm-12 col-md-6 col-lg-4">
+                        <div class="suggested-post rounded-4 overflow-hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
